@@ -111,7 +111,7 @@ export default function Button({
               styles.text, 
               getTextStyle(), 
               getTextSizeStyle(),
-              icon && styles.textWithIcon,
+              icon ? styles.textWithIcon : undefined,
               textStyle
             ]}
           >

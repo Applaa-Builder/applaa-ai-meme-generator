@@ -2,7 +2,7 @@ import { Platform } from 'react-native';
 import Colors from './colors';
 
 export const theme = {
-  colors: Colors.light,
+  colors: Colors.dark,
   spacing: {
     xs: 4,
     sm: 8,

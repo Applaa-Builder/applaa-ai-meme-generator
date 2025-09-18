@@ -131,7 +131,7 @@ export default function ProfileScreen() {
           />
           
           <View style={styles.secondaryActions}>
-            <TouchableOpacity style={styles.iconButton} onPress={() => router.push('/settings')}>
+            <TouchableOpacity style={styles.iconButton} onPress={() => router.push('/modal')}>
               <Settings size={22} color={theme.colors.text} />
             </TouchableOpacity>
             <TouchableOpacity style={styles.iconButton}>

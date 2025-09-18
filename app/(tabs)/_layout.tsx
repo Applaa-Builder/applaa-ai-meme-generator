@@ -16,15 +16,20 @@ export default function TabLayout() {
         tabBarStyle: {
           borderTopWidth: 1,
           borderTopColor: theme.colors.border,
-          height: 60,
+          backgroundColor: theme.colors.card,
+          height: 64,
           paddingBottom: 8,
         },
         tabBarLabelStyle: {
           fontSize: 12,
           fontWeight: '500',
         },
+        headerStyle: {
+          backgroundColor: theme.colors.card,
+        },
         headerTitleStyle: {
           fontWeight: '600',
+          color: theme.colors.text,
         },
       }}
     >
@@ -46,19 +51,22 @@ export default function TabLayout() {
         name="create"
         options={{
           title: "",
-          tabBarIcon: ({ color }) => (
+          tabBarIcon: () => (
             <View style={styles.createButtonContainer}>
               <View style={styles.createButton}>
                 <Plus size={24} color="white" />
               </View>
             </View>
           ),
-          tabBarButton: (props) => (
+          tabBarButton: ({ accessibilityState, children }) => (
             <TouchableOpacity
+              accessibilityRole="button"
+              accessibilityState={accessibilityState}
               style={styles.tabBarButton}
               onPress={() => router.push('/create')}
-              accessibilityState={props.accessibilityState}
-            />
+            >
+              {children}
+            </TouchableOpacity>
           ),
         }}
       />
@@ -83,18 +91,22 @@ export default function TabLayout() {
 const styles = StyleSheet.create({
   createButtonContainer: {
     position: 'absolute',
-    top: -15,
+    top: -18,
     alignItems: 'center',
     justifyContent: 'center',
+    zIndex: 10,
+    elevation: 10,
   },
   createButton: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
+    width: 58,
+    height: 58,
+    borderRadius: 29,
     backgroundColor: theme.colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
-    ...theme.shadows.medium,
+    borderWidth: 3,
+    borderColor: theme.colors.card,
+    ...theme.shadows.large,
   },
   tabBarButton: {
     flex: 1,
