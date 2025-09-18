@@ -1,2 +1,2 @@
-# rork-ai-meme-generator
-Created by Rork
+# applaa-ai-meme-generator
+Created by applaa
